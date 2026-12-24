@@ -16,17 +16,57 @@ npm run build   # static site in dist/
 
 When hosting the build, serve `index.html` for unknown paths so that `/admin` loads directly.
 
-## Board file
+## Create a new board from a JSON file
 
-```json
-{
-  "categories": [
-    {
-      "title": "Science",
-      "clues": [
-        { "value": 200, "question": "This planet is the largest", "answer": "What is Jupiter?" }
-      ]
-    }
-  ]
-}
-```
+1. Create a text file ending in `.json`, for example `my-board.json`. To start from an existing board
+   instead, go to `/admin` and click **Export JSON**.
+2. Fill it in using this format:
+
+   ```json
+   {
+     "categories": [
+       {
+         "title": "Science",
+         "clues": [
+           { "value": 200, "question": "This planet is the largest in our solar system", "answer": "What is Jupiter?" },
+           { "value": 400, "question": "Its chemical symbol is Au", "answer": "What is gold?" }
+         ]
+       },
+       {
+         "title": "Geography",
+         "clues": [
+           { "value": 200, "question": "This is the capital of Australia", "answer": "What is Canberra?" },
+           { "value": 400, "question": "Mount Kilimanjaro is found in this country", "answer": "What is Tanzania?" }
+         ]
+       }
+     ]
+   }
+   ```
+
+3. Go to `/admin`, click **Import JSON** and choose the file.
+4. Confirm that you want to replace the board. This replaces all current questions and brings back all
+   tiles, but keeps teams and scores. Click **New round** to set the scores to zero as well.
+
+### Fields
+
+| Field | What to write |
+|---|---|
+| `categories` | A list with at least one category. They appear left to right in this order. |
+| `title` | The category name. |
+| `clues` | The category's clues. They appear top to bottom in this order and are not sorted by value. |
+| `value` | A whole number above 0, without quotes or a currency symbol: `200`, not `"200"` or `₿200`. |
+| `question` | The text shown when the tile is opened. |
+| `answer` | The text shown when the host clicks **Show answer**. |
+
+A classic board has 6 categories with 5 clues each, worth 200, 400, 600, 800 and 1000. Other sizes work
+too, and categories can have different numbers of clues.
+
+### If the import fails
+
+Your current board is left unchanged, and the admin page lists what to fix, such as
+"Category 2, clue 3: answer must be text". If it says the file is not valid JSON, check for:
+
+- a missing comma between two items, or an extra comma after the last one
+- curly quotes (`“ ”`) around names or text instead of straight ones (`"`)
+- a double quote inside text, which must be written as `\"`
+- a line break inside text, which must be written as `\n`
