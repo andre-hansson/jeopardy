@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-stage: #03061f;
+  --color-tile: #0a1a9c;
+  --color-tile-hover: #1329c4;
+  --color-gold: #f5c451;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-clue: 'Libre Baskerville', Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-stage text-white antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@utility tile-text {
+  --tile-shadow: 0.06em 0.06em 0 rgb(0 0 0 / 0.7);
+  text-shadow: var(--tile-shadow);
+}
