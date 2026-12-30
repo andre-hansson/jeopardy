@@ -16,6 +16,8 @@ type GameActions = {
   replaceBoard: (categories: Category[]) => void
   addCategory: () => void
   renameCategory: (categoryId: string, title: string) => void
+  /** Moves a category one step: -1 is left on the board, 1 is right. */
+  moveCategory: (categoryId: string, step: -1 | 1) => void
   removeCategory: (categoryId: string) => void
   addClue: (categoryId: string) => void
   updateClue: (clueId: string, changes: Partial<Omit<Clue, 'id'>>) => void
@@ -63,6 +65,15 @@ export const useGame = create<GameData & GameActions>()(
         set((s) => ({
           categories: s.categories.map((c) => (c.id === categoryId ? { ...c, title } : c)),
         })),
+
+      moveCategory: (categoryId, step) =>
+        set((s) => {
+          const from = s.categories.findIndex((c) => c.id === categoryId)
+          const moved = s.categories[from]
+          const to = from + step
+          if (!moved || to < 0 || to >= s.categories.length) return s
+          return { categories: s.categories.toSpliced(from, 1).toSpliced(to, 0, moved) }
+        }),
 
       removeCategory: (categoryId) =>
         set((s) => {

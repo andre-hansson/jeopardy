@@ -49,3 +49,15 @@ test('removing a category forgets its used clues', () => {
   game().removeCategory(game().categories[0]!.id)
   expect(game().usedClueIds).toEqual([])
 })
+
+test('moving a category reorders it and stops at the ends', () => {
+  const titles = () => game().categories.map((c) => c.title)
+  const [first, second, ...rest] = titles()
+  const id = game().categories[0]!.id
+  game().moveCategory(id, -1)
+  expect(titles()).toEqual([first, second, ...rest])
+  game().moveCategory(id, 1)
+  expect(titles()).toEqual([second, first, ...rest])
+  for (let i = 0; i < 10; i++) game().moveCategory(id, 1)
+  expect(titles()).toEqual([second, ...rest, first])
+})

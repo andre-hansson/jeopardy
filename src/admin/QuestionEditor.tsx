@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useGame } from '../game/store'
 import { Button } from '../ui/Button'
 import type { Confirmation } from '../ui/ConfirmDialog'
@@ -8,10 +9,19 @@ export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmati
   const categories = useGame((s) => s.categories)
   const addCategory = useGame((s) => s.addCategory)
   const renameCategory = useGame((s) => s.renameCategory)
+  const moveCategory = useGame((s) => s.moveCategory)
   const removeCategory = useGame((s) => s.removeCategory)
   const addClue = useGame((s) => s.addClue)
   const updateClue = useGame((s) => s.updateClue)
   const removeClue = useGame((s) => s.removeClue)
+
+  // Keeps the moved card under the pointer, so the same button can be pressed repeatedly.
+  const move = (button: HTMLButtonElement, categoryId: string, step: -1 | 1) => {
+    const before = button.getBoundingClientRect().top
+    flushSync(() => moveCategory(categoryId, step))
+    window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' })
+    button.focus({ preventScroll: true })
+  }
 
   const incomplete = categories
     .flatMap((c) => c.clues)
@@ -24,16 +34,32 @@ export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmati
           {incomplete} {incomplete === 1 ? 'clue is' : 'clues are'} missing a question or answer.
         </p>
       )}
-      {categories.map((category) => (
+      {categories.map((category, index) => (
         <article key={category.id} className="space-y-3 border border-white/15 bg-tile/25 p-4">
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <input
               aria-label="Category title"
               placeholder="Category title"
-              className={`${inputClass} text-lg font-semibold`}
+              className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-60 text-lg font-semibold`}
               value={category.title}
               onChange={(event) => renameCategory(category.id, event.target.value)}
             />
+            <Button
+              aria-label={`Move ${category.title || 'untitled category'} earlier`}
+              title="Move earlier (left on the board)"
+              disabled={index === 0}
+              onClick={(event) => move(event.currentTarget, category.id, -1)}
+            >
+              ↑
+            </Button>
+            <Button
+              aria-label={`Move ${category.title || 'untitled category'} later`}
+              title="Move later (right on the board)"
+              disabled={index === categories.length - 1}
+              onClick={(event) => move(event.currentTarget, category.id, 1)}
+            >
+              ↓
+            </Button>
             <Button
               variant="danger"
               className="shrink-0"
