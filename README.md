@@ -14,7 +14,32 @@ npm run build   # static site in dist/
 - `/admin` manages teams, scores, questions, resets and JSON import/export.
   It has no password, so anyone using the same browser can open it.
 
-When hosting the build, serve `index.html` for unknown paths so that `/admin` loads directly.
+## Host it with Docker and Cloudflare Tunnel
+
+`compose.yaml` runs the site in nginx, plus `cloudflared`, which connects it to your domain. It needs no
+open ports on the server, and Cloudflare provides HTTPS. The domain must already use Cloudflare's DNS.
+
+1. In the Cloudflare dashboard, create a tunnel of the **Cloudflared** type and copy its token, the long
+   string in the install command it shows. You don't need to run that command.
+2. Add a public hostname (also called a published application) to the tunnel:
+   - **Hostname:** for example `jeopardy.example.com`
+   - **Service:** type `HTTP`, URL `web:8080`
+3. On the server, in this folder:
+
+   ```sh
+   cp .env.example .env            # then paste the token into .env
+   docker compose up -d --build
+   docker compose logs cloudflared # should say "Registered tunnel connection"
+   ```
+
+To update the site, run `git pull` and then `docker compose up -d --build`.
+
+**The server stores no game data.** Every browser has its own board, teams and scores, so visitors can't see
+or change yours, and a new domain starts with the sample board. Import your board in `/admin` on the
+computer you'll play from.
+
+To host the build some other way, serve it over HTTPS and return `index.html` for unknown paths so that
+`/admin` loads directly.
 
 ## Create a new board from a JSON file
 
