@@ -47,6 +47,11 @@ When hosting the build, serve `index.html` for unknown paths so that `/admin` lo
 4. Confirm that you want to replace the board. This replaces all current questions and brings back all
    tiles, but keeps teams and scores. Click **New round** to set the scores to zero as well.
 
+### Save a board in the repo
+
+Boards worth keeping live in [`boards/`](boards). Click **Export JSON** in `/admin`, move the downloaded
+file into that folder and give it a descriptive name. To play it again, import it from there.
+
 ### Fields
 
 | Field | What to write |

@@ -41,7 +41,8 @@ export function BoardFileControls({ confirm }: { confirm: (confirmation: Confirm
     )
     const link = document.createElement('a')
     link.href = url
-    link.download = 'jeopardy-board.json'
+    const today = new Date().toLocaleDateString('sv-SE') // YYYY-MM-DD in local time
+    link.download = `jeopardy-board-${today}.json`
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
