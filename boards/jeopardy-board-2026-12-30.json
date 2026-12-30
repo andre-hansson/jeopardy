@@ -1,0 +1,164 @@
+{
+  "categories": [
+    {
+      "title": "När fan använder man den här...",
+      "clues": [
+        {
+          "value": 200,
+          "question": "Kratthuvud",
+          "answer": "Biljard",
+          "answerImage": "https://traffpunkter.wordpress.com/wp-content/uploads/2016/07/kratta_stor.jpg"
+        },
+        {
+          "value": 400,
+          "question": "Skyttel",
+          "answer": "Vävning",
+          "answerImage": "https://upload.wikimedia.org/wikipedia/commons/a/a1/V%C3%A4v%2C_Mattgarnsskyttel.jpg?utm_source=sv.wikipedia.org&utm_campaign=index&utm_content=original"
+        },
+        {
+          "value": 600,
+          "question": "Ryssja",
+          "answer": "Fiske",
+          "answerImage": "https://www.ifiske.ax/article_images/2/ryssja.jpg"
+        },
+        {
+          "value": 800,
+          "question": "Kavalett",
+          "answer": "Keramik",
+          "answerImage": "https://slojddetaljer.cdn-norce.tech/ee47d820-1032-4eb0-a4eb-72c4e2be31c2"
+        },
+        {
+          "value": 1000,
+          "question": "Falsben",
+          "answer": "Bokbindning",
+          "answerImage": "https://cdn3.skapamer.com/img/3b/a4/a3/79/1000x1000/3ba4a379ac82ad82e76660b02bd4c3b371.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Hörsägen",
+      "clues": [
+        {
+          "value": 200,
+          "question": "Séance techno",
+          "answer": "Sägen"
+        },
+        {
+          "value": 400,
+          "question": "Gloomstep",
+          "answer": "Sägen"
+        },
+        {
+          "value": 600,
+          "question": "Skwee",
+          "answer": "Hör"
+        },
+        {
+          "value": 800,
+          "question": "Scrappunk",
+          "answer": "Sägen"
+        },
+        {
+          "value": 1000,
+          "question": "Wonky",
+          "answer": "Hör"
+        }
+      ]
+    },
+    {
+      "title": "Rappare eller travhäst",
+      "clues": [
+        {
+          "value": 200,
+          "question": "Cash Gamble",
+          "answer": "Travhäst",
+          "answerImage": "https://res.cloudinary.com/tr-media-ab/c_fill,f_auto,g_center,q_auto/v1/breedly/stallion/Cash-Gamble_up_8339"
+        },
+        {
+          "value": 400,
+          "question": "Chingo Bling",
+          "answer": "Rappare",
+          "answerImage": "https://i.scdn.co/image/ab67616d0000b27352b62557db7e0889de2decf3"
+        },
+        {
+          "value": 600,
+          "question": "D’One",
+          "answer": "Trävhäst",
+          "answerImage": "https://upload.wikimedia.org/wikipedia/commons/9/9f/D%27One_and_Kihlstr%C3%B6m_%28cropped%29.jpg"
+        },
+        {
+          "value": 800,
+          "question": "Flying Lotus",
+          "answer": "Rappare",
+          "answerImage": "https://i.scdn.co/image/ab6761610000e5eb7bcc6d696b2e860c4c6e7dc5"
+        },
+        {
+          "value": 1000,
+          "question": "Dutch ReBelle",
+          "answer": "Rappare",
+          "answerImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZpntg0V7GTt1sTuE-sbDKYng3SMD8VqOJ-lXe0qjXtsjnXyDagyl0Z5v4&s=10"
+        }
+      ]
+    },
+    {
+      "title": "Lost in Översättning",
+      "clues": [
+        {
+          "value": 200,
+          "question": "Livet är som en ask med choklad",
+          "answer": "Forrest Gump"
+        },
+        {
+          "value": 400,
+          "question": "Behåll växeln, ditt smutsiga djur",
+          "answer": "Home Alone"
+        },
+        {
+          "value": 600,
+          "question": "Det här håller på att gå ur händerna. Nu är det två av dem",
+          "answer": "Star Wars Episode 1"
+        },
+        {
+          "value": 800,
+          "question": "Jag känner behovet — behovet av fart",
+          "answer": "Top Gun"
+        },
+        {
+          "value": 1000,
+          "question": "Varför är det så att, när något händer, är det alltid ni tre?",
+          "answer": "Harry Potter and the Half-Blood Prince"
+        }
+      ]
+    },
+    {
+      "title": "Jappning",
+      "clues": [
+        {
+          "value": 200,
+          "question": "22 November 1963",
+          "answer": "John F. Kennedy"
+        },
+        {
+          "value": 400,
+          "question": "28 Februari 1986",
+          "answer": "Olof Palme"
+        },
+        {
+          "value": 600,
+          "question": "14 April 1865",
+          "answer": "Abraham Lincoln"
+        },
+        {
+          "value": 800,
+          "question": "7 September 1996",
+          "answer": "Tupac Shakur"
+        },
+        {
+          "value": 1000,
+          "question": "10 September 2003",
+          "answer": "Anna lind"
+        }
+      ]
+    }
+  ]
+}
