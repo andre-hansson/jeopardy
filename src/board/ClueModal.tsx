@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { formatMoney } from '../game/format'
 import { useGame } from '../game/store'
 import type { Clue } from '../game/types'
+import { ClueImage } from '../ui/ClueImage'
 import { Money } from '../ui/Money'
 
 /** Center and size of the tile the modal grows out of, in viewport pixels. */
@@ -19,6 +20,7 @@ export function ClueModal({ clue, categoryTitle, origin, onClose }: Props) {
 
   const dialogRef = useRef<HTMLDialogElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const answerRef = useRef<HTMLDivElement>(null)
   const [wasUsed] = useState(() => useGame.getState().usedClueIds.includes(clue.id))
   const [revealed, setRevealed] = useState(false)
   const [verdicts, setVerdicts] = useState<Record<string, Verdict | undefined>>({})
@@ -28,6 +30,22 @@ export function ClueModal({ clue, categoryTitle, origin, onClose }: Props) {
     if (dialog && !dialog.open) dialog.showModal()
     panelRef.current?.focus()
   }, [])
+
+  // Loads the answer image early, so that it appears at once when revealed.
+  useEffect(() => {
+    if (!clue.answerImage) return
+    const image = new Image()
+    image.referrerPolicy = 'no-referrer'
+    image.src = clue.answerImage
+  }, [clue.answerImage])
+
+  const hasImage = Boolean(clue.questionImage || (revealed && clue.answerImage))
+  // Stacking a picture and two texts would push the answer out of view.
+  const sideBySide = revealed && hasImage
+
+  useEffect(() => {
+    if (revealed) answerRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [revealed])
 
   const judge = (teamId: string, verdict: Verdict) => {
     const previous = verdicts[teamId]
@@ -87,19 +105,37 @@ export function ClueModal({ clue, categoryTitle, origin, onClose }: Props) {
         </header>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4 text-center font-clue">
-          <div className="m-auto max-w-[24em] text-[clamp(1.5rem,min(4vw,7vh),4.5rem)] leading-snug">
-            <p className="tile-text text-balance wrap-anywhere whitespace-pre-line">
-              {clue.question || 'This clue has no question yet'}
-            </p>
-            <div aria-live="polite">
+          <div
+            className={`m-auto flex max-w-full items-center justify-center gap-[0.7em] leading-snug ${
+              hasImage
+                ? 'text-[clamp(1.25rem,min(2.6vw,4.5vh),3rem)]'
+                : 'text-[clamp(1.5rem,min(4vw,7vh),4.5rem)]'
+            } ${sideBySide ? 'w-full flex-col sm:flex-row' : 'flex-col'}`}
+          >
+            <ClueContent
+              text={clue.question}
+              image={clue.questionImage}
+              imageAlt="Question"
+              fallback="This clue has no question yet"
+            />
+            <div
+              ref={answerRef}
+              aria-live="polite"
+              className={revealed ? 'max-w-full min-w-0 flex-1' : 'sr-only'}
+            >
               {revealed && (
-                <motion.p
+                <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="tile-text mt-[0.7em] text-balance wrap-anywhere whitespace-pre-line text-gold"
+                  className="text-gold"
                 >
-                  {clue.answer || 'This clue has no answer yet'}
-                </motion.p>
+                  <ClueContent
+                    text={clue.answer}
+                    image={clue.answerImage}
+                    imageAlt="Answer"
+                    fallback="This clue has no answer yet"
+                  />
+                </motion.div>
               )}
             </div>
           </div>
@@ -168,5 +204,20 @@ export function ClueModal({ clue, categoryTitle, origin, onClose }: Props) {
         </footer>
       </motion.div>
     </dialog>
+  )
+}
+
+type ClueContentProps = { text: string; image?: string; imageAlt: string; fallback: string }
+
+function ClueContent({ text, image, imageAlt, fallback }: ClueContentProps) {
+  return (
+    <div className="flex max-w-full min-w-0 flex-1 flex-col items-center gap-[0.5em]">
+      {(text || !image) && (
+        <p className="tile-text max-w-[24em] text-balance wrap-anywhere whitespace-pre-line">
+          {text || fallback}
+        </p>
+      )}
+      {image && <ClueImage key={image} src={image} alt={imageAlt} className="max-h-[38dvh] max-w-full" />}
+    </div>
   )
 }

@@ -3,6 +3,7 @@ import { useGame } from '../game/store'
 import { Button } from '../ui/Button'
 import type { Confirmation } from '../ui/ConfirmDialog'
 import { NumberInput } from '../ui/NumberInput'
+import { ImageField } from './ImageField'
 import { inputClass } from './styles'
 
 export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmation) => void }) {
@@ -25,7 +26,10 @@ export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmati
 
   const incomplete = categories
     .flatMap((c) => c.clues)
-    .filter((clue) => !clue.question.trim() || !clue.answer.trim()).length
+    .filter(
+      (clue) =>
+        !(clue.question.trim() || clue.questionImage) || !(clue.answer.trim() || clue.answerImage),
+    ).length
 
   return (
     <div className="space-y-4">
@@ -77,7 +81,7 @@ export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmati
           </div>
           <ul className="space-y-4 md:space-y-2">
             {category.clues.map((clue) => (
-              <li key={clue.id} className="grid gap-2 md:grid-cols-[6rem_3fr_2fr_auto]">
+              <li key={clue.id} className="grid gap-2 md:grid-cols-[6rem_3fr_2fr_auto] md:items-start">
                 <NumberInput
                   aria-label="Value"
                   min={1}
@@ -85,26 +89,43 @@ export function QuestionEditor({ confirm }: { confirm: (confirmation: Confirmati
                   value={clue.value}
                   onChange={(value) => updateClue(clue.id, { value })}
                 />
-                <textarea
-                  aria-label="Question"
-                  placeholder="Question (shown first)"
-                  rows={1}
-                  className={`${inputClass} field-sizing-content`}
-                  value={clue.question}
-                  onChange={(event) => updateClue(clue.id, { question: event.target.value })}
-                />
-                <textarea
-                  aria-label="Answer"
-                  placeholder="Answer (revealed after)"
-                  rows={1}
-                  className={`${inputClass} field-sizing-content`}
-                  value={clue.answer}
-                  onChange={(event) => updateClue(clue.id, { answer: event.target.value })}
-                />
+                <div>
+                  <textarea
+                    aria-label="Question"
+                    placeholder="Question (shown first)"
+                    rows={1}
+                    className={`${inputClass} field-sizing-content`}
+                    value={clue.question}
+                    onChange={(event) => updateClue(clue.id, { question: event.target.value })}
+                  />
+                  <ImageField
+                    label="Question image"
+                    value={clue.questionImage}
+                    onChange={(questionImage) => updateClue(clue.id, { questionImage })}
+                  />
+                </div>
+                <div>
+                  <textarea
+                    aria-label="Answer"
+                    placeholder="Answer (revealed after)"
+                    rows={1}
+                    className={`${inputClass} field-sizing-content`}
+                    value={clue.answer}
+                    onChange={(event) => updateClue(clue.id, { answer: event.target.value })}
+                  />
+                  <ImageField
+                    label="Answer image"
+                    value={clue.answerImage}
+                    onChange={(answerImage) => updateClue(clue.id, { answerImage })}
+                  />
+                </div>
                 <Button
                   aria-label={`Remove clue worth ${clue.value}`}
                   onClick={() => {
-                    if (!clue.question && !clue.answer) return removeClue(clue.id)
+                    const { question, questionImage, answer, answerImage } = clue
+                    if (!(question || questionImage || answer || answerImage)) {
+                      return removeClue(clue.id)
+                    }
                     confirm({
                       title: 'Remove clue?',
                       message: `The ${clue.value} clue in ${category.title || 'this category'} will be deleted.`,

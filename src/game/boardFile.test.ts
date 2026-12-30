@@ -35,3 +35,11 @@ test('errors say where the problem is', () => {
 test.each(['not json', '[]', 'null', '{}', '{"categories":[]}'])('rejects %s', (json) => {
   expect(parseBoardFile(json).ok).toBe(false)
 })
+
+test('image URLs survive export and import, and blank ones are dropped', () => {
+  const clue = { value: 200, question: '', questionImage: 'https://x.test/a.png', answer: 'a' }
+  const json = JSON.stringify({ categories: [{ title: 'A', clues: [{ ...clue, answerImage: ' ' }] }] })
+  const result = parseBoardFile(json)
+  if (!result.ok) throw new Error(result.errors.join())
+  expect(JSON.parse(serializeBoard(result.categories)).categories[0].clues).toEqual([clue])
+})

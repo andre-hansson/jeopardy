@@ -4,6 +4,11 @@ import type { Category } from './types'
 // Blank text is allowed so that a half-written board survives export and re-import.
 const text = (name: string) => z.string(`${name} must be text`)
 
+const imageUrl = (name: string) =>
+  text(name)
+    .optional()
+    .transform((url) => url?.trim() || undefined)
+
 const boardFileSchema = z.object(
   {
     categories: z
@@ -18,7 +23,9 @@ const boardFileSchema = z.object(
                     .int('value must be a whole number')
                     .positive('value must be greater than 0'),
                   question: text('question'),
+                  questionImage: imageUrl('questionImage'),
                   answer: text('answer'),
+                  answerImage: imageUrl('answerImage'),
                 },
                 'must be an object',
               ),
@@ -78,7 +85,13 @@ export function serializeBoard(categories: Category[]): string {
     {
       categories: categories.map(({ title, clues }) => ({
         title,
-        clues: clues.map(({ value, question, answer }) => ({ value, question, answer })),
+        clues: clues.map(({ value, question, questionImage, answer, answerImage }) => ({
+          value,
+          question,
+          questionImage,
+          answer,
+          answerImage,
+        })),
       })),
     },
     null,

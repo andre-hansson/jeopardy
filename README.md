@@ -62,9 +62,31 @@ file into that folder and give it a descriptive name. To play it again, import i
 | `value` | A whole number above 0, without quotes or a currency symbol: `200`, not `"200"` or `₿200`. |
 | `question` | The text shown when the tile is opened. |
 | `answer` | The text shown when the host clicks **Show answer**. |
+| `questionImage` | Optional. The URL of a picture to show with the question. |
+| `answerImage` | Optional. The URL of a picture to show with the answer. |
 
 A classic board has 6 categories with 5 clues each, worth 200, 400, 600, 800 and 1000. Other sizes work
 too, and categories can have different numbers of clues.
+
+### Pictures
+
+```json
+{
+  "value": 200,
+  "question": "This landmark is found in Paris",
+  "questionImage": "https://example.com/tower.jpg",
+  "answer": "What is the Eiffel Tower?",
+  "answerImage": "/images/paris.jpg"
+}
+```
+
+- For a picture with no text, set `question` or `answer` to `""`.
+- The URL must lead straight to the image, not to a page that contains it. In most browsers you can
+  right-click the picture and choose **Copy image address**.
+- Pictures from other sites need an internet connection and can disappear. To keep one in the repo, save it
+  as `public/images/paris.jpg` and use `/images/paris.jpg` as the URL.
+
+You can also add pictures in `/admin` with **Add image** under a question or answer.
 
 ### If the import fails
 
